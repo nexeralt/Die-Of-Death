@@ -2619,42 +2619,6 @@ MapSpawnKillerHandler = workspace.GameAssets.Teams.Killer.ChildAdded:Connect(fun
 		pcall(function() error(err) end)
 	end
 	local suc, err = pcall(function()
-		if child and child:FindFirstChild("IsLivedroid") and child:FindFirstChild("IsLivedroid").Value == true then
-child:WaitForChild("Face"):WaitForChild("Face").Texture = "rbxassetid://124929801774138"
-local facechanged_connection
-facechanged_connection = child:WaitForChild("Face"):WaitForChild("Face"):GetPropertyChangedSignal("Texture"):Connect(function()
-	child:WaitForChild("Face"):WaitForChild("Face").Texture = "rbxassetid://124929801774138"
-end)
-if child:WaitForChild("Torso"):FindFirstChild("Decal") then
-child:WaitForChild("Torso"):WaitForChild("Decal"):Destroy()
-end
-Instance.new("ShirtGraphic",child).Graphic = "rbxassetid://134689165641656"
-local torsomesh = Instance.new("CharacterMesh")
-torsomesh.MeshId = 48112070
-torsomesh.BodyPart = Enum.BodyPart.Torso
-torsomesh.Parent = child
-local stareffect = game:GetService("ReplicatedStorage").Characters.Killer.Badware.Angelware.Accessories.HeadModel.Halo:Clone()
-stareffect.Parent = child.Accessories.FakeHead
-stareffect.Position = child.Accessories.FakeHead.Position
-stareffect:WaitForChild("ParticleEmitter"):Destroy()
-stareffect:WaitForChild("Sparkles").Texture = "rbxassetid://89437957777756"
-stareffect:WaitForChild("Sparkles").Transparency = NumberSequence.new(0) or 0
-stareffect:WaitForChild("Sparkles").Rate = 3
-stareffect:WaitForChild("Sparkles").Size = NumberSequence.new(0.8)
-stareffect:WaitForChild("Sparkles").LightEmission = 0
-task.delay(0,function()
-task.spawn(function()
-game.Players:GetPlayerFromCharacter(child).CharacterAdded:Wait()
-facechanged_connection:Disconnect()
-end)
-end)
-end
-	end)
-	if not suc then
-		warn(err)
-		pcall(function() error(err) end)
-	end
-	local suc, err = pcall(function()
 		if child and child:FindFirstChild("Face") and child:FindFirstChild("Face"):FindFirstChild("Face") and child:WaitForChild("Face"):WaitForChild("Face").Texture == "rbxassetid://19821051" then
 			child:WaitForChild("Face"):WaitForChild("Face").Texture = "http://www.roblox.com/asset/?id=600272873"
 			child:WaitForChild("Dagger"):WaitForChild("Mesh").TextureId = ""
@@ -3029,8 +2993,6 @@ desc:WaitForChild("Frame"):WaitForChild("Title").Text = "Subject_0"
 elseif desc and desc.Parent and desc:IsA("ImageButton") and desc.Name == "Goodware" then
 desc:WaitForChild("Frame"):WaitForChild("Icon").Image = "rbxassetid://99817640514915"
 desc:WaitForChild("Frame"):WaitForChild("Title").Text = "Idiotware"
-elseif desc and desc.Parent and desc:IsA("ImageButton") and desc.Name == "Livedroid" then
-desc:WaitForChild("Frame"):WaitForChild("Icon").Image = "rbxassetid://99507194715936"
 elseif desc and desc.Parent and desc:IsA("ImageButton") and desc.Name == "MeQuot" then
 desc:WaitForChild("Frame"):WaitForChild("Icon").Image = "rbxassetid://108217313587598"
 elseif desc and desc.Parent and desc:IsA("ImageButton") and desc.Name == "Artistry" then
@@ -3222,35 +3184,7 @@ overlay:Destroy()
 end
 end)
 
-BaddiedroidVisLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info:GetPropertyChangedSignal("Visible"):Connect(function()
-local username = tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text)))
-if game.Players[username].Stats.EquippedKiller.Value == "Killdroid" and game.Players[username].Stats.Skins:FindFirstChild("Livedroid") and game.Players[username].Stats.Killers:FindFirstChild("Killdroid") and game.Players[username].Stats.Killers.Killdroid:GetAttribute("EquippedSkin") == "Livedroid" and checkframe() == true then
-local overlay = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Killer:Clone()
-overlay.Name = tostring(math.random(1,999999))
-overlay.Image = "rbxassetid://99507194715936"
-overlay.Parent = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info
-overlay.Visible = true
-overlay.ZIndex = 1
-repeat task.wait() until game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Visible == false or tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text))) ~= username or game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Visible == false
-overlay:Destroy()
-end
-end)
-		
-BaddiedroidTextLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title:GetPropertyChangedSignal("Text"):Connect(function()
-local username = tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text)))
-if game.Players[username].Stats.EquippedKiller.Value == "Killdroid" and game.Players[username].Stats.Skins:FindFirstChild("Livedroid") and game.Players[username].Stats.Killers:FindFirstChild("Killdroid") and game.Players[username].Stats.Killers.Killdroid:GetAttribute("EquippedSkin") == "Livedroid" and checkframe() == true then
-local overlay = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Killer:Clone()
-overlay.Name = tostring(math.random(1,999999))
-overlay.Image = "rbxassetid://99507194715936"
-overlay.Parent = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info
-overlay.Visible = true
-overlay.ZIndex = 1
-repeat task.wait() until game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Visible == false or tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text))) ~= username or game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Visible == false
-overlay:Destroy()
-end
-end)
-
-BaddieQUOTVisLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info:GetPropertyChangedSignal("Visible"):Connect(function()
+meQUOTVisLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info:GetPropertyChangedSignal("Visible"):Connect(function()
 local username = tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text)))
 if game.Players[username].Stats.EquippedKiller.Value == "Pursuer" and game.Players[username].Stats.Skins:FindFirstChild("MeQuot") and game.Players[username].Stats.Killers:FindFirstChild("Pursuer") and game.Players[username].Stats.Killers.Pursuer:GetAttribute("EquippedSkin") == "MeQuot" and checkframe() == true then
 local overlay = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Killer:Clone()
@@ -3264,7 +3198,7 @@ overlay:Destroy()
 end
 end)
 		
-BaddieQUOTTextLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title:GetPropertyChangedSignal("Text"):Connect(function()
+meQUOTTextLeaderboard = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title:GetPropertyChangedSignal("Text"):Connect(function()
 local username = tostring(RemoveThingy(tostring(game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Title.Text)))
 if game.Players[username].Stats.EquippedKiller.Value == "Pursuer" and game.Players[username].Stats.Skins:FindFirstChild("MeQuot") and game.Players[username].Stats.Killers:FindFirstChild("Pursuer") and game.Players[username].Stats.Killers.Pursuer:GetAttribute("EquippedSkin") == "MeQuot" and checkframe() == true then
 local overlay = game:GetService("Players").LocalPlayer.PlayerGui.MainGui.Leaderstats.List.Info.Killer:Clone()
@@ -4130,26 +4064,6 @@ end
 Notify("Success!", "Nexer Hub:DOD Loaded!", 4, true)
 
 pcall(function()
-task.spawn(function()
-FartfulVisLeaderboard:Disconnect()
-FartfulTextLeaderboard:Disconnect()
-SubjectVisLeaderboard:Disconnect()
-SubjectTextLeaderboard:Disconnect()
-FartfulMusicBoxHandler:Disconnect()
-FartfulWallHandler:Disconnect()
-BioAndTitleHandlers:Disconnect()
-IconAndTitleHandlers:Disconnect()
-MapSpawnKillerHandler:Disconnect()
-IdiotVisLeaderboard:Disconnect()
-IdiotTextLeaderboard:Disconnect()
-BaddiedroidVisLeaderboard:Disconnect()
-BaddiedroidTextLeaderboard:Disconnect()
-BaddieQUOTVisLeaderboard:Disconnect()
-BaddieQUOTTextLeaderboard:Disconnect()
-SNOWIEVisLeaderboard:Disconnect()
-SNOWIETextLeaderboard:Disconnect()
-end)
-			end)
 		
 if getgenv().loadedflip_dod == true then
 
